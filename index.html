@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Torre de Hanoi</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="icon"
+      href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">🗼</text></svg>'
+    />
+  </head>
+  <body>
+    <div class="loader-screen" id="loaderScreen" aria-hidden="false">
+      <div class="loader-card">
+        <div class="loader-badge" aria-hidden="true"></div>
+        <div class="loader-tower" aria-hidden="true">
+          <span class="loader-peg"></span>
+          <span class="loader-base"></span>
+          <span class="loader-disk loader-disk-1"></span>
+          <span class="loader-disk loader-disk-2"></span>
+          <span class="loader-disk loader-disk-3"></span>
+        </div>
+        <h2>Torre de Hanoi</h2>
+      </div>
+    </div>
+
+    <div class="scene">
+      <main class="app">
+        <header class="topbar">
+          <div class="brand">
+            <div class="brand-badge" aria-hidden="true"></div>
+            <h1>Torre de Hanoi</h1>
+          </div>
+
+          <div class="controls">
+            <div class="pill">
+              <span>Movimentos</span><strong id="moves">0</strong>
+            </div>
+
+            <div class="pill">
+              <span>Limite</span><strong id="limitValue">0 / 20</strong>
+            </div>
+
+            <div class="segmented" aria-label="Quantidade de discos">
+              <button type="button" data-disks="3">3</button>
+              <button type="button" data-disks="4" class="active">4</button>
+              <button type="button" data-disks="5">5</button>
+            </div>
+
+            <button type="button" class="btn btn-primary" id="restartBtn">
+              Reiniciar
+            </button>
+          </div>
+        </header>
+
+        <section class="board-shell">
+          <div class="board" id="board">
+            <div class="tower-row">
+              <button class="tower" data-peg="0" aria-label="Torre 1">
+                <div class="tower-drop"></div>
+                <div class="peg"></div>
+                <div class="base"></div>
+              </button>
+
+              <button class="tower" data-peg="1" aria-label="Torre 2">
+                <div class="tower-drop"></div>
+                <div class="peg"></div>
+                <div class="base"></div>
+              </button>
+
+              <button class="tower" data-peg="2" aria-label="Torre 3">
+                <div class="tower-drop"></div>
+                <div class="peg"></div>
+                <div class="base"></div>
+              </button>
+            </div>
+
+            <div class="hud-note">3 torres • 1 objetivo</div>
+
+            <div class="win" id="winLayer" aria-hidden="true">
+              <div class="win-card" id="resultCard">
+                <div class="cup" id="resultIcon" aria-hidden="true"></div>
+                <h2 id="winTitle">Concluído</h2>
+                <p id="winText"></p>
+
+                <div class="win-actions">
+                  <button
+                    type="button"
+                    class="btn btn-primary"
+                    id="playAgainBtn"
+                  >
+                    Jogar novamente
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
